@@ -1,0 +1,58 @@
+# Collecte automatique des données Vélib' toutes les 10 minutes.
+# Les données sont poussées sur une branche séparée "data" pour garder "main" léger.
+# Remarque : GitHub peut retarder les tâches planifiées de quelques minutes, ce n'est pas grave.
+name: collect-velib
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-velib
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le code (main)
+        uses: actions/checkout@v4
+
+      - name: Récupérer la branche data (ou la créer)
+        run: |
+          git config --global user.name "velib-bot"
+          git config --global user.email "velib-bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin data > /dev/null; then
+            git clone --depth 1 --branch data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" databranch
+          else
+            mkdir databranch && cd databranch
+            git init -b data
+            git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+            echo "# Données brutes Vélib' collectées automatiquement" > README.md
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dépendances de collecte
+        run: pip install pandas requests
+
+      - name: Collecter un instantané
+        run: python -m collector.collect --raw-dir databranch/data/raw
+
+      - name: Pousser les données
+        run: |
+          cd databranch
+          git add -A
+          git commit -m "snapshot $(date -u +%Y-%m-%dT%H:%M:%SZ)" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin data 2>/dev/null || true
+            git push origin data && break
+            sleep 5
+          done

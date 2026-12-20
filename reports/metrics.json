@@ -1,0 +1,120 @@
+{
+  "run": "train",
+  "backend": "lightgbm",
+  "periode": [
+    "2026-09-30 00:00:00",
+    "2026-11-10 23:00:00"
+  ],
+  "debut_test": "2026-11-04 00:00:00",
+  "n_stations": 150,
+  "groupes": {
+    "0": "résidentiel",
+    "1": "bureaux",
+    "2": "mixte",
+    "3": "loisirs"
+  },
+  "horizons": {
+    "1": {
+      "mae": {
+        "modele": 1.7225612033987407,
+        "persistance": 2.355868263473054,
+        "veille": 5.5445375914836985,
+        "semaine_derniere": 4.926898203592814,
+        "profil": 3.582457006727286
+      },
+      "rmse": {
+        "modele": 2.3119017843165075,
+        "persistance": 3.372260229463748,
+        "veille": 7.605929974011854,
+        "semaine_derniere": 6.493816708582575,
+        "profil": 4.732959371399626
+      },
+      "empty": {
+        "modele": {
+          "precision": 0.7410714285714286,
+          "recall": 0.5460526315789473,
+          "f1": 0.6287878787878788,
+          "n_empty": 152
+        },
+        "persistance": {
+          "precision": 0.5,
+          "recall": 0.6644736842105263,
+          "f1": 0.5706214689265536,
+          "n_empty": 152
+        }
+      },
+      "meilleure_reference": "persistance",
+      "gain_vs_meilleure_reference_pct": 26.882108388381752,
+      "n_train": 125800,
+      "n_test": 25050
+    },
+    "3": {
+      "mae": {
+        "modele": 2.81656613808387,
+        "persistance": 4.942296296296297,
+        "veille": 5.553986531986533,
+        "semaine_derniere": 4.9313791245791245,
+        "profil": 3.5825929726898615
+      },
+      "rmse": {
+        "modele": 3.7036540293372764,
+        "persistance": 7.227254889897448,
+        "veille": 7.619551244478105,
+        "semaine_derniere": 6.500661131878445,
+        "profil": 4.733238880973101
+      },
+      "empty": {
+        "modele": {
+          "precision": 0.5294117647058824,
+          "recall": 0.0625,
+          "f1": 0.11180124223602485,
+          "n_empty": 144
+        },
+        "persistance": {
+          "precision": 0.2537313432835821,
+          "recall": 0.3541666666666667,
+          "f1": 0.2956521739130435,
+          "n_empty": 144
+        }
+      },
+      "meilleure_reference": "profil",
+      "gain_vs_meilleure_reference_pct": 21.38191082395966,
+      "n_train": 125490,
+      "n_test": 24750
+    },
+    "24": {
+      "mae": {
+        "modele": 3.4399968936997887,
+        "persistance": 5.677337962962963,
+        "veille": 5.677337962962963,
+        "semaine_derniere": 4.93721450617284,
+        "profil": 3.6033408007544576
+      },
+      "rmse": {
+        "modele": 4.529641791092163,
+        "persistance": 7.801232739323088,
+        "veille": 7.801232739323088,
+        "semaine_derniere": 6.514646268059563,
+        "profil": 4.762842087994804
+      },
+      "empty": {
+        "modele": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n_empty": 124
+        },
+        "persistance": {
+          "precision": 0.05789473684210526,
+          "recall": 0.08870967741935484,
+          "f1": 0.07006369426751594,
+          "n_empty": 124
+        }
+      },
+      "meilleure_reference": "profil",
+      "gain_vs_meilleure_reference_pct": 4.533124011485912,
+      "n_train": 122310,
+      "n_test": 21600
+    }
+  }
+}

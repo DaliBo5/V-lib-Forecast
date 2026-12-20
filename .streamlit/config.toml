@@ -1,0 +1,24 @@
+# Thème inspiré du template Figma « Whitepace – SaaS landing page »
+# Bleu nuit #043873 · bleu vif #4F9CF9 · bleu clair #A7CEFC · jaune #FFE492 · police Inter
+[theme]
+base = "light"
+primaryColor = "#043873"
+linkColor = "#1F6FD1"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF5FF"
+textColor = "#212529"
+borderColor = "#D6E6FB"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap"
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+metricValueFontWeight = 700
+baseRadius = "8px"
+buttonRadius = "8px"
+linkUnderline = false
+blueColor = "#4F9CF9"
+yellowColor = "#E0B800"
+chartCategoricalColors = ["#4F9CF9", "#043873", "#F2B705", "#A7CEFC", "#2E7D32", "#D64545"]
+chartSequentialColors = ["#F3F8FF", "#DDEBFE", "#C4DCFD", "#A7CEFC", "#7DB5FA", "#4F9CF9", "#2F7FE0", "#1A62BF", "#0E4B98", "#043873"]
+dataframeHeaderBackgroundColor = "#043873"
+dataframeHeaderTextColor = "#FFFFFF"
+dataframeBorderColor = "#D6E6FB"

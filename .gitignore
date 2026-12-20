@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+mlruns/
+mlartifacts/
+.ipynb_checkpoints/
+# les données brutes vivent sur la branche "data", pas sur main
+data/raw/
+data/synthetic/
+data/processed/
+models/*.joblib
+reports/test_predictions_*

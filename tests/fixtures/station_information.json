@@ -1,0 +1,10 @@
+{
+  "lastUpdatedOther": 1762870000,
+  "ttl": 3600,
+  "data": {
+    "stations": [
+      {"station_id": 213688169, "name": "Benjamin Godard - Victor Hugo", "lat": 48.865983, "lon": 2.275725, "capacity": 35, "stationCode": "16107"},
+      {"station_id": 99950133, "name": "André Mazet - Saint-André des Arts", "lat": 48.8537, "lon": 2.3391, "capacity": 55, "stationCode": "6015"}
+    ]
+  }
+}
